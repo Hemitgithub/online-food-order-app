@@ -1,0 +1,546 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Online Food Ordering</title>
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+        body {
+            margin: 0;
+            font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+            background: #0f172a;
+        }
+
+        /* NAVBAR */
+        .nav {
+            background: rgba(15, 23, 42, 0.9);
+            color: #f9fafb;
+            padding: 10px 40px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            position: sticky;
+            top: 0;
+            z-index: 10;
+            backdrop-filter: blur(12px);
+            border-bottom: 1px solid #1f2937;
+        }
+        .nav-left {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        .logo-circle {
+            width: 32px;
+            height: 32px;
+            border-radius: 999px;
+            background: linear-gradient(135deg, #fb7185, #facc15);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 18px;
+        }
+        .brand {
+            font-weight: 700;
+            font-size: 20px;
+        }
+        .location {
+            margin-left: 16px;
+            padding: 4px 10px;
+            border-radius: 999px;
+            border: 1px solid #4b5563;
+            font-size: 12px;
+            display: flex;
+            align-items: center;
+            gap: 4px;
+            color: #e5e7eb;
+        }
+        .nav-right {
+            font-size: 13px;
+            color: #e5e7eb;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        .logout-btn {
+            padding: 6px 12px;
+            border-radius: 999px;
+            border: none;
+            cursor: pointer;
+            background: #ef4444;
+            color: #fff;
+            font-size: 12px;
+        }
+        .logout-btn:hover {
+            background: #dc2626;
+        }
+
+        /* PAGE LAYOUT */
+        .page {
+            max-width: 1200px;
+            margin: 20px auto 30px;
+            padding: 0 16px;
+        }
+
+        /* HERO */
+        .hero {
+            background: radial-gradient(circle at top left, #f97316, #be123c 40%, #111827 80%);
+            border-radius: 20px;
+            padding: 20px 24px;
+            color: #f9fafb;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.35);
+        }
+        .hero-left h1 {
+            margin: 0 0 6px;
+            font-size: 26px;
+        }
+        .hero-left p {
+            margin: 0;
+            font-size: 13px;
+            color: #e5e7eb;
+        }
+        .hero-tags {
+            margin-top: 10px;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+        }
+        .tag {
+            font-size: 11px;
+            padding: 4px 10px;
+            border-radius: 999px;
+            background: rgba(15,23,42,0.3);
+            border: 1px solid rgba(249,250,251,0.25);
+        }
+        .hero-right {
+            font-size: 28px;
+        }
+
+        /* MAIN CONTENT */
+        .content {
+            margin-top: 20px;
+            display: grid;
+            grid-template-columns: 2fr 1.1fr;
+            gap: 20px;
+        }
+
+        /* MENU SECTION */
+        .section-card {
+            background: #020617;
+            border-radius: 18px;
+            padding: 16px 18px 18px;
+            box-shadow: 0 16px 30px rgba(0,0,0,0.35);
+            border: 1px solid #111827;
+            color: #e5e7eb;
+        }
+        .section-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 10px;
+        }
+        .section-title {
+            font-size: 16px;
+            font-weight: 600;
+        }
+        .search-box {
+            width: 55%;
+        }
+        .search-box input {
+            width: 100%;
+            padding: 7px 10px;
+            border-radius: 999px;
+            border: 1px solid #374151;
+            background: #020617;
+            color: #f9fafb;
+            font-size: 13px;
+        }
+        .search-box input::placeholder {
+            color: #6b7280;
+        }
+
+        .menu-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+            gap: 12px;
+            margin-top: 8px;
+        }
+        .menu-card {
+            border-radius: 16px;
+            padding: 12px 12px 10px;
+            position: relative;
+            overflow: hidden;
+            background: linear-gradient(135deg, #f97316, #facc15);
+            color: #111827;
+            box-shadow: 0 10px 18px rgba(0,0,0,0.35);
+        }
+        .menu-card:nth-child(2n) {
+            background: linear-gradient(135deg, #22c55e, #a3e635);
+        }
+        .menu-card:nth-child(3n) {
+            background: linear-gradient(135deg, #38bdf8, #6366f1);
+        }
+        .menu-top-line {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        .menu-name {
+            font-weight: 700;
+            font-size: 15px;
+        }
+        .menu-price {
+            font-weight: 600;
+            font-size: 13px;
+        }
+        .menu-meta {
+            margin-top: 5px;
+            font-size: 11px;
+            display: flex;
+            justify-content: space-between;
+            color: rgba(15,23,42,0.9);
+        }
+        .rating {
+            display: inline-flex;
+            align-items: center;
+            gap: 2px;
+        }
+        .menu-footer {
+            margin-top: 10px;
+            display: flex;
+            justify-content: flex-end;
+        }
+        .btn-add {
+            border-radius: 999px;
+            padding: 5px 10px;
+            border: none;
+            background: rgba(15, 23, 42, 0.9);
+            color: #f9fafb;
+            font-size: 12px;
+            cursor: pointer;
+        }
+        .btn-add:hover {
+            background: #020617;
+        }
+
+        /* CART SECTION */
+        .cart-title-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        .cart-body {
+            margin-top: 8px;
+            max-height: 300px;
+            overflow-y: auto;
+        }
+        .cart-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 7px 0;
+            border-bottom: 1px dashed #1f2933;
+            font-size: 13px;
+        }
+        .cart-item-name {
+            font-weight: 500;
+        }
+        .cart-item-right {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+        .btn-small {
+            padding: 2px 8px;
+            font-size: 11px;
+            border-radius: 999px;
+            border: none;
+            cursor: pointer;
+            background: #ef4444;
+            color: #fff;
+        }
+        .cart-empty {
+            font-size: 13px;
+            color: #9ca3af;
+            font-style: italic;
+            margin-top: 4px;
+        }
+        .cart-footer {
+            margin-top: 10px;
+            padding-top: 8px;
+            border-top: 1px solid #1f2937;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        .total-label {
+            font-size: 14px;
+        }
+        .total-amount {
+            font-size: 18px;
+            font-weight: 700;
+            color: #22c55e;
+        }
+        .btn-order {
+            padding: 7px 14px;
+            border-radius: 999px;
+            border: none;
+            background: linear-gradient(135deg, #22c55e, #16a34a);
+            color: #f9fafb;
+            font-size: 13px;
+            cursor: pointer;
+            box-shadow: 0 10px 20px rgba(34,197,94,0.35);
+        }
+        .btn-order[disabled] {
+            background: #4b5563;
+            box-shadow: none;
+            cursor: not-allowed;
+        }
+        .message {
+            margin-top: 8px;
+            font-size: 12px;
+            color: #a7f3d0;
+        }
+
+        @media (max-width: 900px) {
+            .content {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+
+<!-- NAVBAR -->
+<div class="nav">
+    <div class="nav-left">
+        <div class="logo-circle">🍽️</div>
+        <div class="brand">Foodify</div>
+        <div class="location">
+            📍 Bengaluru <span style="opacity:.7;">• Delivery</span>
+        </div>
+    </div>
+    <div class="nav-right">
+        <span id="navUser">Hi, Guest</span>
+        <button class="logout-btn" onclick="logout()">Logout</button>
+    </div>
+</div>
+
+<div class="page">
+    <!-- HERO -->
+    <div class="hero">
+        <div class="hero-left">
+            <h1>Order delicious food in minutes</h1>
+            <p>Curated dishes from your favourite restaurants. Fresh, fast and affordable.</p>
+            <div class="hero-tags">
+                <span class="tag">🔥 Popular near you</span>
+                <span class="tag">⏱ Delivery under 30 mins</span>
+                <span class="tag">⭐ 4.5+ Rated</span>
+            </div>
+        </div>
+        <div class="hero-right">
+            🥘 🍕 🍔
+        </div>
+    </div>
+
+    <!-- MAIN CONTENT -->
+    <div class="content">
+        <!-- MENU -->
+        <div class="section-card">
+            <div class="section-header">
+                <div class="section-title">Food Menu</div>
+                <div class="search-box">
+                    <input type="text" id="searchInput" placeholder="Search for pizza, burger..."
+                           onkeyup="filterMenu()" />
+                </div>
+            </div>
+            <div id="menu" class="menu-grid"></div>
+        </div>
+
+        <!-- CART -->
+        <div class="section-card">
+            <div class="cart-title-row">
+                <div class="section-title">Your Cart</div>
+            </div>
+            <div id="cart" class="cart-body"></div>
+
+            <div class="cart-footer">
+                <div class="total-label">
+                    Total<br>
+                    <span class="total-amount">Rs.<span id="totalAmount">0</span></span>
+                </div>
+                <button id="placeOrderBtn" class="btn-order" onclick="placeOrder()" disabled>
+                    Place Order
+                </button>
+            </div>
+            <div id="message" class="message"></div>
+        </div>
+    </div>
+</div>
+
+<script>
+let menuItems = [];
+let filteredItems = [];
+let cart = {}; // {id: {item, qty}}
+
+// show logged in user from localStorage
+const user = localStorage.getItem("loggedInUser");
+if (user) {
+    document.getElementById("navUser").innerText = "Hi, " + user;
+}
+
+// Load menu from backend
+fetch("http://localhost:8080/api/menu")
+    .then(res => res.json())
+    .then(data => {
+        menuItems = data;
+        filteredItems = data;
+        displayMenu();
+    })
+    .catch(err => {
+        console.error(err);
+        document.getElementById("menu").innerHTML =
+            "<p style='color:#fca5a5;'>Unable to load menu. Check backend.</p>";
+    });
+
+function displayMenu() {
+    let html = "";
+    filteredItems.forEach(item => {
+        html += `
+        <div class="menu-card">
+            <div class="menu-top-line">
+                <div class="menu-name">${item.name}</div>
+                <div class="menu-price">Rs.${item.price}</div>
+            </div>
+            <div class="menu-meta">
+                <span class="rating">⭐ 4.${item.id} • 30 mins</span>
+                <span>For 1–2 people</span>
+            </div>
+            <div class="menu-footer">
+                <button class="btn-add" onclick="addToCart(${item.id})">Add</button>
+            </div>
+        </div>`;
+    });
+    if (filteredItems.length === 0) {
+        html = "<p class='cart-empty'>No items found.</p>";
+    }
+    document.getElementById("menu").innerHTML = html;
+}
+
+function filterMenu() {
+    const term = document.getElementById("searchInput").value.toLowerCase();
+    filteredItems = menuItems.filter(item =>
+        item.name.toLowerCase().includes(term)
+    );
+    displayMenu();
+}
+
+function addToCart(id) {
+    const item = menuItems.find(i => i.id == id);
+    if (!item) return;
+
+    if (!cart[id]) {
+        cart[id] = { item: item, qty: 0 };
+    }
+    cart[id].qty++;
+    displayCart();
+}
+
+function removeFromCart(id) {
+    if (!cart[id]) return;
+    cart[id].qty--;
+    if (cart[id].qty <= 0) {
+        delete cart[id];
+    }
+    displayCart();
+}
+
+function displayCart() {
+    const cartDiv = document.getElementById("cart");
+    let html = "";
+    let total = 0;
+
+    const items = Object.values(cart);
+
+    if (items.length === 0) {
+        cartDiv.innerHTML = "<p class='cart-empty'>Your cart is empty. Start adding something tasty 😋</p>";
+        document.getElementById("totalAmount").innerText = 0;
+        document.getElementById("placeOrderBtn").disabled = true;
+        return;
+    }
+
+    items.forEach(entry => {
+        const itemTotal = entry.item.price * entry.qty;
+        total += itemTotal;
+
+        html += `
+          <div class="cart-item">
+              <div class="cart-item-name">
+                  ${entry.item.name} × ${entry.qty}
+              </div>
+              <div class="cart-item-right">
+                  <span>Rs.${itemTotal}</span>
+                  <button class="btn-small" onclick="removeFromCart(${entry.item.id})">-</button>
+              </div>
+          </div>`;
+    });
+
+    cartDiv.innerHTML = html;
+    document.getElementById("totalAmount").innerText = total;
+    document.getElementById("placeOrderBtn").disabled = false;
+    document.getElementById("message").innerText = "";
+}
+
+function placeOrder() {
+    const items = Object.values(cart);
+    if (items.length === 0) {
+        alert("Cart is empty!");
+        return;
+    }
+
+    let total = 0;
+    let totalQty = 0;
+    let names = [];
+
+    items.forEach(entry => {
+        total += entry.item.price * entry.qty;
+        totalQty += entry.qty;
+        names.push(`${entry.item.name} x${entry.qty}`);
+    });
+
+    const order = {
+        itemName: names.join(", "),
+        quantity: totalQty,
+        totalPrice: total
+    };
+
+    fetch("http://localhost:8080/api/order", {
+        method: "POST",
+        headers: {"Content-Type": "application/json"},
+        body: JSON.stringify(order)
+    })
+    .then(res => res.text())
+    .then(msg => {
+        document.getElementById("message").innerText =
+            msg + " (Order saved in database)";
+        cart = {};
+        displayCart();
+    })
+    .catch(err => {
+        console.error(err);
+        alert("Something went wrong while placing order.");
+    });
+}
+
+function logout() {
+    localStorage.removeItem("loggedInUser");
+    window.location.href = "login.html";
+}
+</script>
+</body>
+</html>

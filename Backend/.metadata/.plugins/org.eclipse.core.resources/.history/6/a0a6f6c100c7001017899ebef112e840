@@ -1,0 +1,50 @@
+package com.foodapp.controller;
+
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.web.bind.annotation.*;
+
+import com.foodapp.model.UserEntity;
+import com.foodapp.repository.UserRepo;
+
+@RestController
+@CrossOrigin(origins = "*")
+@RequestMapping("/api/auth")
+public class AuthController {
+
+    @Autowired
+    private UserRepo userRepo;
+
+    // REGISTER
+    @PostMapping("/register")
+    public String register(@RequestBody UserEntity user) {
+        // very basic validation
+        if (user.getUsername() == null || user.getUsername().isEmpty()
+                || user.getPassword() == null || user.getPassword().isEmpty()) {
+            return "Username and password are required";
+        }
+
+        UserEntity existing = userRepo.findByUsername(user.getUsername());
+        if (existing != null) {
+            return "Username already exists";
+        }
+
+        userRepo.save(user);
+        return "User registered successfully";
+    }
+
+    // LOGIN
+    @PostMapping("/login")
+    public String login(@RequestBody UserEntity user) {
+        UserEntity existing = userRepo.findByUsername(user.getUsername());
+        if (existing == null) {
+            return "Invalid username or password";
+        }
+
+        if (!existing.getPassword().equals(user.getPassword())) {
+            return "Invalid username or password";
+        }
+
+        return "Login success";
+    }
+}
+

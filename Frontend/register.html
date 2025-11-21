@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Register - Online Food Ordering</title>
+    <meta charset="UTF-8" />
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: linear-gradient(135deg, #f97316, #ec4899);
+            margin: 0;
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+        .box {
+            width: 360px;
+            background: #ffffff;
+            padding: 25px;
+            border-radius: 12px;
+            text-align: center;
+            box-shadow: 0 8px 20px rgba(0,0,0,0.15);
+        }
+        h2 {
+            margin-top: 0;
+            margin-bottom: 15px;
+        }
+        input {
+            width: 92%;
+            padding: 10px;
+            margin: 8px 0;
+            border-radius: 6px;
+            border: 1px solid #d1d5db;
+            font-size: 14px;
+        }
+        button {
+            width: 100%;
+            padding: 11px;
+            margin-top: 10px;
+            border-radius: 6px;
+            border: none;
+            background: #10b981;
+            color: white;
+            font-size: 15px;
+            cursor: pointer;
+        }
+        button:hover {
+            background: #059669;
+        }
+        .link {
+            margin-top: 12px;
+            display: block;
+            color: #2563eb;
+            cursor: pointer;
+            font-size: 14px;
+        }
+    </style>
+</head>
+<body>
+
+<div class="box">
+    <h2>Create Account</h2>
+
+    <input type="text" id="name" placeholder="Full Name">
+    <input type="text" id="email" placeholder="Email (used for login)">
+    <input type="password" id="pass" placeholder="Password">
+
+    <button onclick="register()">Register</button>
+
+    <span class="link" onclick="window.location.href='login.html'">
+        Back to Login
+    </span>
+</div>
+
+<script>
+function register() {
+    const n = document.getElementById("name").value.trim();
+    const e = document.getElementById("email").value.trim();
+    const p = document.getElementById("pass").value.trim();
+
+    if (n === "" || e === "" || p === "") {
+        alert("All fields are required");
+        return;
+    }
+
+    const user = { name: n, email: e, password: p };
+
+    fetch("http://localhost:8080/api/auth/register", {
+        method: "POST",
+        headers: {"Content-Type": "application/json"},
+        body: JSON.stringify(user)
+    })
+    .then(res => res.text())
+    .then(msg => {
+        alert(msg);
+        if (msg.startsWith("Registration successful")) {
+            window.location.href = "login.html";
+        }
+    })
+    .catch(err => {
+        console.error(err);
+        alert("Something went wrong while registering.");
+    });
+}
+</script>
+
+</body>
+</html>

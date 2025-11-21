@@ -1,0 +1,23 @@
+package com.foodapp.controller;
+
+import java.util.List;
+
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.web.bind.annotation.*;
+
+import com.foodapp.model.FoodItem;
+import com.foodapp.repository.FoodRepo;
+
+@RestController
+@CrossOrigin(origins = "*")
+@RequestMapping("/api")
+public class MenuController {
+
+    @Autowired
+    private FoodRepo foodRepo;
+
+    @GetMapping("/menu")
+    public List<FoodItem> getMenu() {
+        return foodRepo.findAll();
+    }
+}
